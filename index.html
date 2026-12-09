@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3524">
+<title>My Christmas Wishlist 🎄</title>
+<meta property="og:title" content="My Christmas Wishlist 🎄">
+<meta property="og:description" content="para el bebi">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Dibujos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="candyStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#fffaf3"/>
+      <rect width="8" height="16" fill="#c8102e"/>
+    </pattern>
+    <symbol id="cane" viewBox="0 0 64 128">
+      <path d="M17 122 V44 a15 15 0 0 1 30 0" fill="none" stroke="#e9d9cc" stroke-width="17" stroke-linecap="round"/>
+      <path d="M17 122 V44 a15 15 0 0 1 30 0" fill="none" stroke="url(#candyStripes)" stroke-width="13" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 32 30">
+      <path d="M16 29 C4 20 1 14 1 9.5 C1 4.5 5 1 9.5 1 C12.5 1 14.8 2.6 16 5 C17.2 2.6 19.5 1 22.5 1 C27 1 31 4.5 31 9.5 C31 14 28 20 16 29Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="tpl-bow">
+  <svg viewBox="0 0 120 86" aria-hidden="true">
+    <path class="b-dark" d="M58 46 L33 82 L50 75 L56 85 L63 52Z"/>
+    <path class="b-dark" d="M62 46 L87 82 L70 75 L64 85 L57 52Z"/>
+    <path class="b-main" d="M60 45 C44 5 3 3 8 34 C12 61 47 57 60 45Z"/>
+    <path class="b-main" d="M60 45 C76 5 117 3 112 34 C108 61 73 57 60 45Z"/>
+    <path class="b-light" d="M57 41 C46 19 24 14 18 31" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+    <path class="b-light" d="M63 41 C74 19 96 14 102 31" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+    <rect class="b-dark" x="49" y="35" width="22" height="20" rx="9"/>
+    <rect class="b-light-fill" x="53" y="38.5" width="8" height="5" rx="2.5"/>
+  </svg>
+</template>
+
+<template id="tpl-elf">
+  <svg viewBox="0 0 140 170" aria-hidden="true" class="elf-svg">
+    <path d="M30 170 C30 141 48 128 70 128 C92 128 110 141 110 170Z" fill="#1f6b45"/>
+    <path d="M46 133 Q70 150 94 133" fill="none" stroke="#c8102e" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="70" cy="151" r="2.8" fill="#f5dc9a"/><circle cx="70" cy="162" r="2.8" fill="#f5dc9a"/>
+    <path d="M43 97 L17 81 Q19 106 41 113Z" fill="#f7cdb0"/>
+    <path d="M38 99 L26 91 Q27 103 38 107Z" fill="#f0a5a0"/>
+    <path d="M97 97 L123 81 Q121 106 99 113Z" fill="#f7cdb0"/>
+    <path d="M102 99 L114 91 Q113 103 102 107Z" fill="#f0a5a0"/>
+    <ellipse cx="70" cy="99" rx="31" ry="30" fill="#f7cdb0"/>
+    <circle cx="40" cy="90" r="6.5" fill="#c4622d"/><circle cx="100" cy="90" r="6.5" fill="#c4622d"/>
+    <path d="M34 80 C37 46 62 25 95 25 C110 25 120 31 127 41 C111 37 100 43 96 55 C92 65 102 72 107 80Z" fill="#1f6b45"/>
+    <path d="M38 66 C44 46 62 32 90 30" fill="none" stroke="#3a9a68" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <rect x="30" y="71" width="80" height="14" rx="7" fill="#c8102e"/>
+    <circle cx="45" cy="78" r="2" fill="#f5dc9a"/><circle cx="60" cy="78" r="2" fill="#f5dc9a"/><circle cx="75" cy="78" r="2" fill="#f5dc9a"/><circle cx="90" cy="78" r="2" fill="#f5dc9a"/><circle cx="102" cy="78" r="2" fill="#f5dc9a"/>
+    <g class="bell">
+      <circle cx="127" cy="42" r="8.5" fill="#d9a838"/>
+      <circle cx="124.5" cy="39" r="2.6" fill="#fff3c4"/>
+    </g>
+    <ellipse cx="51" cy="108" rx="6.5" ry="5" fill="#f4a3a0" opacity=".75"/>
+    <ellipse cx="89" cy="108" rx="6.5" ry="5" fill="#f4a3a0" opacity=".75"/>
+    <g class="eyes">
+      <ellipse cx="58" cy="100" rx="3.6" ry="4.8" fill="#3a2418"/><circle cx="59.3" cy="98" r="1.4" fill="#fff"/>
+    </g>
+    <path class="wink" d="M77 100.5 Q83 94.5 89 100.5" fill="none" stroke="#3a2418" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="70" cy="104" r="2.6" fill="#eeb08e"/>
+    <path d="M60 112 Q69 120 80 110" fill="none" stroke="#7a2e2a" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+</template>
+
+<div class="page">
+
+  <!-- ============ PORTADA ============ -->
+  <header class="hero">
+    <div class="lights" data-lights="hero" aria-hidden="true"></div>
+
+    <svg class="cane cane--l" aria-hidden="true"><use href="#cane"/></svg>
+    <svg class="cane cane--r" aria-hidden="true"><use href="#cane"/></svg>
+
+    <h1 class="title"><span>My Christmas</span> <span>Wishlist</span></h1>
+
+    <div class="banner-wrap">
+      <div class="elf elf--peek" data-elf aria-hidden="true"></div>
+      <p class="banner"><span>para el bebi 🎄</span></p>
+      <div class="bow bow--banner" data-bow aria-hidden="true"></div>
+    </div>
+
+    <div class="mail" id="mail">
+      <div class="letter-wrap">
+        <div class="letter-clip">
+          <article class="letter" id="letter">
+            <p class="letter-text" id="letterText">Como me preguntaste qué quería para Navidad, acá te dejo algunas ideas. 🎅🏻</p>
+          </article>
+        </div>
+      </div>
+
+      <button class="env" id="env" type="button" aria-expanded="false" aria-controls="letter" aria-label="Abrir el sobre">
+        <span class="env-back"></span>
+        <span class="env-flap"></span>
+        <span class="env-pocket-w"><span class="env-pocket"></span></span>
+        <span class="env-seal">
+          <svg viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/></svg>
+        </span>
+      </button>
+
+      <p class="hint" id="hint">Tocá el sobre</p>
+    </div>
+  </header>
+
+  <!-- ============ WISHLIST ============ -->
+  <main>
+    <section class="board" aria-labelledby="mi-wishlist">
+      <h2 class="board-title" id="mi-wishlist">Mi wishlist:</h2>
+      <div class="candy-rule" aria-hidden="true"></div>
+
+      <div class="cols">
+        <ul class="col">
+          <li class="pin v-arch" style="--r:1.8deg; --ar:4/5" tabindex="0">
+            <div class="bow bow--pin" data-bow aria-hidden="true"></div>
+            <div class="ph" data-emoji="🌻"><img src="assets/img/14-girasoles.jpg" data-remote="https://images.unsplash.com/photo-1629386255808-c3ceb405173c?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Girasoles 🌻</p>
+          </li>
+          <li class="pin v-candy" style="--r:-1.8deg; --ar:4/5" tabindex="0">
+            <span class="pushpin" aria-hidden="true"></span>
+            <div class="ph" data-emoji="💄"><img src="assets/img/02-maquillaje.jpg" data-remote="https://images.unsplash.com/photo-1706821722700-842cb7329a08?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Maquillaje<small>Dior, MAC, YSL o Lancôme</small></p>
+          </li>
+          <li class="pin v-polaroid" style="--r:2deg; --ar:1/1; --tr:-3deg" tabindex="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="ph" data-emoji="✨"><img src="assets/img/04-cadenita.jpg" data-remote="https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Cadenita</p>
+          </li>
+          <li class="pin v-arch" style="--r:-1.4deg; --ar:3/4" tabindex="0">
+            <div class="bow bow--pin" data-bow aria-hidden="true"></div>
+            <div class="ph" data-emoji="📖"><img src="assets/img/13-kindle.jpg" data-remote="https://images.unsplash.com/photo-1662306477863-19133c2b2d39?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Kindle</p>
+          </li>
+          <li class="pin v-candy" style="--r:1.6deg; --ar:5/6" tabindex="0">
+            <span class="pushpin" aria-hidden="true"></span>
+            <div class="ph" data-emoji="🕯️"><img src="assets/img/07-velas.jpg" data-remote="https://images.unsplash.com/photo-1671118417981-59bbf11aac10?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Velas aromáticas</p>
+          </li>
+          <li class="pin v-polaroid has-note" style="--r:-2deg; --ar:1/1; --tr:4deg" tabindex="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="ph" data-emoji="🧴"><img src="assets/img/09-neceser.jpg" data-remote="https://images.unsplash.com/photo-1524860155154-c904628c418c?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Neceser</p>
+            <p class="note">para guardar mis cosas cuando voy a tu casa</p>
+          </li>
+          <li class="pin v-arch" style="--r:1.3deg; --ar:4/5" tabindex="0">
+            <div class="bow bow--pin" data-bow aria-hidden="true"></div>
+            <div class="ph" data-emoji="🌺"><img src="assets/img/11-stitch.jpg" data-remote="https://images.unsplash.com/photo-1692724083521-c7f5e3f02deb?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Algo de Stitch</p>
+          </li>
+        </ul>
+
+        <ul class="col">
+          <li class="pin v-polaroid" style="--r:-2.2deg; --ar:4/5; --tr:-4deg" tabindex="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="ph" data-emoji="👗"><img src="assets/img/01-zara.jpg" data-remote="https://images.unsplash.com/photo-1769107805465-bfd41863f1a0?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Algo de Zara</p>
+          </li>
+          <li class="pin v-arch" style="--r:1.5deg; --ar:3/4" tabindex="0">
+            <div class="bow bow--pin" data-bow aria-hidden="true"></div>
+            <div class="ph" data-emoji="💍"><img src="assets/img/03-anillos.jpg" data-remote="https://images.unsplash.com/photo-1731586249471-82bb9b2f769a?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Anillos o charms para mi pulsera</p>
+          </li>
+          <li class="pin v-candy" style="--r:-1.8deg; --ar:1/1" tabindex="0">
+            <span class="pushpin" aria-hidden="true"></span>
+            <div class="ph" data-emoji="💎"><img src="assets/img/05-aritos.jpg" data-remote="https://images.unsplash.com/photo-1608508644127-ba99d7732fee?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Aritos</p>
+          </li>
+          <li class="pin v-polaroid" style="--r:2.2deg; --ar:1/1; --tr:3deg" tabindex="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="ph" data-emoji="🎮"><img src="assets/img/06-play.jpg" data-remote="https://images.unsplash.com/photo-1774105416183-5058512ec5f0?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Un juego para la Play (PS5)</p>
+          </li>
+          <li class="pin v-arch" style="--r:-1.6deg; --ar:3/4" tabindex="0">
+            <div class="bow bow--pin" data-bow aria-hidden="true"></div>
+            <div class="ph" data-emoji="👜"><img src="assets/img/08-cartera.jpg" data-remote="https://images.unsplash.com/photo-1691480150204-66dd1eb77391?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Cartera o mochila</p>
+          </li>
+          <li class="pin v-candy" style="--r:2deg; --ar:1/1" tabindex="0">
+            <span class="pushpin" aria-hidden="true"></span>
+            <div class="ph" data-emoji="💥"><img src="assets/img/10-marvel.jpg" data-remote="https://images.unsplash.com/photo-1675419941589-b78380f724f8?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Algo de Marvel</p>
+          </li>
+          <li class="pin v-polaroid" style="--r:-1.8deg; --ar:5/6; --tr:-4deg" tabindex="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="ph" data-emoji="🌙"><img src="assets/img/12-pijama.jpg" data-remote="https://images.unsplash.com/photo-1768696082915-bdc6774f94c7?auto=format&amp;fit=crop&amp;w=800&amp;q=75" alt="" loading="lazy" decoding="async"></div>
+            <p class="cap">Pijama</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LO MÁS ESPECIAL ============ -->
+    <section class="final" id="final" aria-labelledby="final-title">
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="rig">
+        <div class="cord" aria-hidden="true"><div class="lights lights--cord" data-lights="cord"></div></div>
+
+        <div class="hang" id="hang">
+          <span class="peg" aria-hidden="true"></span>
+          <div class="polaroid-big" id="photoTap">
+            <div class="photo">
+              <img src="foto.jpg" alt="Los dos abrazados, en una selfie" width="1600" height="1200" decoding="async">
+            </div>
+            <div class="bow bow--photo" data-bow aria-hidden="true"></div>
+            <span class="tape tape--big" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="final-title" id="final-title">Tiempo de calidad con vos 🖤</h2>
+      <p class="final-quote">Porque no todo lo que quiero para Navidad se puede envolver</p>
+
+      <div class="drift" aria-hidden="true">
+        <svg viewBox="0 0 520 120" preserveAspectRatio="none">
+          <path d="M0 62 C60 30 120 40 180 58 C250 80 300 28 370 40 C430 50 480 70 520 52 L520 120 L0 120Z" fill="#fffaf3"/>
+          <path d="M0 84 C70 62 140 86 220 78 C300 70 380 98 520 74 L520 120 L0 120Z" fill="#e9f0ea"/>
+        </svg>
+        <div class="elf elf--end" data-elf aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
