@@ -16,7 +16,7 @@ No necesita instalar nada: es HTML, CSS y JavaScript puros.
 
 Cada tarjeta busca primero su foto en `assets/img/` y, si no la encuentra, la carga desde Unsplash (fotos de uso libre, sin atribución obligatoria). Por eso la página funciona así como está, con internet.
 
-Si querés fotos propias, guardalas en `assets/img/` con estos nombres exactos y se usan solas:
+Si querés fotos propias, guardalas en `assets/img/` con estos nombres y se usan solas (sirve `.jpg`, `.jpeg`, `.png` o `.webp`):
 
 | Regalo | Archivo |
 | --- | --- |

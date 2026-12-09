@@ -215,9 +215,15 @@
   })();
 
   /* ---------- Fotos: carpeta local primero, enlace de respaldo después ---------- */
+  var EXTS = ['jpeg', 'png', 'webp'];
   $$('.ph img').forEach(function (img) {
+    var src0 = img.getAttribute('src') || '';
+    var base = /^assets\/img\/.+\.jpg$/.test(src0) ? src0.replace(/\.jpg$/, '') : null;
+    var next = 0;
     function ok() { img.classList.add('ok'); }
     function fail() {
+      /* si no está el .jpg, probar la misma foto como .jpeg, .png o .webp */
+      if (base && next < EXTS.length) { img.src = base + '.' + EXTS[next++]; return; }
       var remote = img.getAttribute('data-remote');
       if (remote && img.getAttribute('data-tried') !== '1') {
         img.setAttribute('data-tried', '1');
